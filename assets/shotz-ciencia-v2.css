@@ -180,6 +180,24 @@
 .szc .lateral span { font-weight: 500; line-height: 1.2; }
 @media (min-width: 900px) { .szc .oque__grade { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: min(7vw, 112px); } }
 
+.szc .oque__midia { display: block; }
+.szc .oque__midia--margem { width: calc(100% - var(--margem) * 2); max-width: 1440px; margin-inline: auto; border-radius: var(--r); overflow: hidden; }
+.szc .oque__midia img { width: 100%; height: auto; }
+.szc .oque + .oque__midia--margem { margin-bottom: var(--sec); }
+.szc .oque__midia--margem + .oque { padding-top: calc(var(--sec) * .6); }
+.szc .oque__midia--margem:first-child { margin-top: var(--sec); }
+/* Vídeo (src/css/style.css, .filme) */
+.szc .filme { position: relative; background: var(--preto); }
+.szc .filme video { display: block; width: 100%; max-width: 1920px; margin-inline: auto; aspect-ratio: 1; object-fit: cover; }
+.szc .filme__btn { position: absolute; right: var(--margem); bottom: var(--margem); display: grid; place-items: center; width: 48px; height: 48px; border: 0; padding: 0; cursor: pointer; border-radius: var(--r); background: var(--preto); color: var(--branco); }
+.szc .oque__midia--margem .filme__btn { right: 16px; bottom: 16px; }
+.szc .filme__btn .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.szc .filme__btn .ic--play, .szc .filme__btn.is-paused .ic--pause { display: none; }
+.szc .filme__btn.is-paused .ic--play { display: block; }
+.szc .filme__btn .ic--play { fill: currentColor; }
+.szc .filme__btn:focus-visible { outline-color: var(--branco); }
+@media (min-width: 760px) { .szc .filme video { aspect-ratio: 16 / 9; } }
+
 /* Home: Sabores (sections/shotz-sabores-v2.liquid) */
 .szc .sabor__foto { width: 100%; aspect-ratio: 1; max-height: 960px; object-fit: cover; }
 .szc .sabor__pe { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: start; gap: 14px 20px; padding: 24px var(--d) 40px var(--e); }

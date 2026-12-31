@@ -11,6 +11,34 @@
 {{ 'shotz-ciencia-v2.css' | asset_url | stylesheet_tag }}
 
 <div class="szc" data-sabor="frutas-tropicais">
+  {%- capture midia -%}
+    {%- liquid
+      assign mt = section.settings.media_type
+      assign img_d = section.settings.image
+      assign img_m = section.settings.image_mobile | default: img_d
+    -%}
+    {%- if mt == 'image' and img_d != blank -%}
+      <div class="oque__midia oque__midia--{{ section.settings.media_width }}">
+        {%- if section.settings.image_link != blank -%}<a href="{{ section.settings.image_link }}">{%- endif -%}
+        <picture>
+          {%- if section.settings.image_mobile != blank -%}
+            <source media="(max-width: 759px)" srcset="{{ img_m | image_url: width: 750 }} 750w, {{ img_m | image_url: width: 1100 }} 1100w" sizes="100vw">
+          {%- endif -%}
+          {{ img_d | image_url: width: 2400 | image_tag: class: 'oque__img', alt: section.settings.image_alt, loading: 'lazy', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw' }}
+        </picture>
+        {%- if section.settings.image_link != blank -%}</a>{%- endif -%}
+      </div>
+    {%- elsif mt == 'video' and section.settings.video != blank -%}
+      <div class="oque__midia oque__midia--{{ section.settings.media_width }} filme" data-filme-wrap>
+        {{ section.settings.video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1920x', aria-hidden: 'true', tabindex: '-1', class: 'oque__video' }}
+        <button class="filme__btn" type="button" data-filme-btn aria-label="Pausar vídeo">
+          <svg class="ic ic--pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
+          <svg class="ic ic--play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+        </button>
+      </div>
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- if section.settings.media_position == 'top' -%}{{ midia }}{%- endif -%}
   <section class="oque" aria-labelledby="oque-title-{{ section.id }}">
     <div class="faixa oque__grade">
       <div class="oque__texto">
@@ -24,7 +52,32 @@
       </ul>
     </div>
   </section>
+  {%- if section.settings.media_position == 'bottom' -%}{{ midia }}{%- endif -%}
 </div>
+
+{%- if section.settings.media_type == 'video' and section.settings.video != blank -%}
+<script>
+  /* Botão pausar/tocar do vídeo (src/js/main.js, .filme) */
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    if (!root) return;
+    var wrap = root.querySelector('[data-filme-wrap]');
+    if (!wrap) return;
+    var v = wrap.querySelector('video');
+    var btn = wrap.querySelector('[data-filme-btn]');
+    if (!v || !btn) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+    var sync = function () {
+      btn.classList.toggle('is-paused', v.paused);
+      btn.setAttribute('aria-label', v.paused ? 'Tocar vídeo' : 'Pausar vídeo');
+    };
+    btn.addEventListener('click', function () { if (v.paused) { v.play(); } else { v.pause(); } });
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    sync();
+  })();
+</script>
+{%- endif -%}
 
 {% schema %}
 {
@@ -34,7 +87,38 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Título", "default": "A proteína que acompanha sua rotina" },
     { "type": "textarea", "id": "text", "label": "Texto", "default": "A Shotz é diferente de qualquer proteína que você já experimentou. É um shot proteico com 23g de proteína e todos os aminoácidos essenciais em uma garrafa de 100ml. Tem sabor de suco e não tem textura arenosa." },
-    { "type": "text", "id": "list_label", "label": "Descrição da lista (acessibilidade)", "default": "Por shot de 100ml" }
+    { "type": "text", "id": "list_label", "label": "Descrição da lista (acessibilidade)", "default": "Por shot de 100ml" },
+    { "type": "header", "content": "Banner ou vídeo" },
+    {
+      "type": "select", "id": "media_type", "label": "Mostrar",
+      "options": [
+        { "value": "none", "label": "Nada" },
+        { "value": "image", "label": "Banner (imagem)" },
+        { "value": "video", "label": "Vídeo" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select", "id": "media_position", "label": "Posição",
+      "options": [
+        { "value": "top", "label": "Acima do título" },
+        { "value": "bottom", "label": "Abaixo dos números" }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "select", "id": "media_width", "label": "Largura",
+      "options": [
+        { "value": "cheia", "label": "Tela inteira" },
+        { "value": "margem", "label": "Com margens" }
+      ],
+      "default": "cheia"
+    },
+    { "type": "image_picker", "id": "image", "label": "Banner — computador" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Banner — celular", "info": "Opcional. Sem ela, usa a do computador." },
+    { "type": "text", "id": "image_alt", "label": "Banner — texto alternativo" },
+    { "type": "url", "id": "image_link", "label": "Banner — link (opcional)" },
+    { "type": "video", "id": "video", "label": "Vídeo", "info": "Envie o vídeo em Conteúdo > Arquivos. Toca sozinho, sem som e em loop, com botão de pausar." }
   ],
   "blocks": [
     {

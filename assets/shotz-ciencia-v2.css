@@ -186,6 +186,17 @@
 .szc .oque + .oque__midia--margem { margin-bottom: var(--sec); }
 .szc .oque__midia--margem + .oque { padding-top: calc(var(--sec) * .6); }
 .szc .oque__midia--margem:first-child { margin-top: var(--sec); }
+/* Banner ou vídeo atrás dos textos */
+.szc.oque-fundo { position: relative; isolation: isolate; overflow: hidden; background: var(--preto); }
+.szc.oque-fundo .oque__midia--fundo { position: absolute; inset: 0; background: none; }
+.szc.oque-fundo .oque__midia--fundo picture, .szc.oque-fundo .oque__midia--fundo img, .szc.oque-fundo .oque__midia--fundo video { position: relative; z-index: -2; display: block; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; }
+.szc.oque-fundo .oque__midia--fundo picture img { z-index: auto; }
+.szc .oque-fundo__veu { position: absolute; inset: 0; z-index: -1; background: var(--veu, #000); opacity: var(--veu-op, .4); pointer-events: none; }
+.szc.oque-fundo .oque { position: relative; background: transparent; }
+.szc.oque-fundo--branco { color: var(--branco); }
+.szc.oque-fundo--branco .lateral li { border-top-color: currentColor; }
+.szc.oque-fundo .oque__midia--fundo .filme__btn { z-index: 2; }
+.szc.oque-fundo--branco .filme__btn { background: var(--branco); color: var(--preto); }
 /* Vídeo (src/css/style.css, .filme) */
 .szc .filme { position: relative; background: var(--preto); }
 .szc .filme video { display: block; width: 100%; max-width: 1920px; margin-inline: auto; aspect-ratio: 1; object-fit: cover; }

@@ -44,7 +44,6 @@
 .szc :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
 .szc .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .szc .faixa { width: 100%; max-width: calc(1440px + var(--margem) * 2); margin-inline: auto; padding-inline: var(--margem); }
-.szc details summary { cursor: pointer; }
 
 .szc .t1, .szc .t2, .szc .t3, .szc .sabor__nome, .szc .compra__nome { font-family: var(--titulo); font-weight: 800; text-transform: uppercase; word-spacing: .05em; text-wrap: balance; overflow-wrap: break-word; }
 .szc .t1 { margin-left: -.055em; font-size: 14.8vw; line-height: .9; letter-spacing: -.03em; }
@@ -168,6 +167,30 @@
 
 
 
+
+
+/* Sanfonas (summary): o sinal de mais vira menos quando abre */
+.szc summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; cursor: pointer; list-style: none; }
+.szc summary::-webkit-details-marker { display: none; }
+.szc summary::after {
+  content: ""; flex: none; width: 20px; height: 20px;
+  background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 3px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 3px 100% no-repeat;
+  transition: background-size .26s var(--sai);
+}
+.szc details[open]:not(.is-fechando) > summary::after { background-size: 100% 3px, 3px 0; }
+
+/* Perguntas frequentes (sections/shotz-perguntas-v2.liquid) */
+.szc .perguntas { padding-block: var(--sec); }
+.szc .perguntas__grade { display: grid; gap: 32px; }
+.szc .acc details { border-top: 3px solid var(--preto); }
+.szc .acc details:last-child { border-bottom: 3px solid var(--preto); }
+.szc .acc summary { padding-block: 18px; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); font-weight: 600; line-height: 1.3; }
+.szc .acc__body { overflow: clip; }
+.szc .acc__body p { max-width: 38em; padding: 0 38px 24px 0; }
+@media (min-width: 900px) {
+  .szc .perguntas__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: start; gap: min(6vw, 96px); }
+  .szc .perguntas .t2 { position: sticky; top: calc(var(--topo, 68px) + 32px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .szc *, .szc *::before, .szc *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; }

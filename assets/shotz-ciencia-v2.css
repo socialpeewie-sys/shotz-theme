@@ -169,6 +169,27 @@
 
 
 
+
+/* Home: O que é (sections/shotz-oque-v2.liquid) */
+.szc .oque { padding-block: var(--sec); }
+.szc .oque__grade { display: grid; gap: 44px; }
+.szc .oque__texto p { margin-top: 24px; max-width: 34em; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+.szc .lateral { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-content: start; }
+.szc .lateral li { display: flex; flex-direction: column; gap: 8px; padding: 12px 0 22px; border-top: 3px solid var(--preto); }
+.szc .lateral b { font: 800 clamp(2.5rem, 4.6vw, 4.25rem)/1.1 var(--titulo); letter-spacing: -.03em; }
+.szc .lateral span { font-weight: 500; line-height: 1.2; }
+@media (min-width: 900px) { .szc .oque__grade { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: min(7vw, 112px); } }
+
+/* Home: Sabores (sections/shotz-sabores-v2.liquid) */
+.szc .sabor__foto { width: 100%; aspect-ratio: 1; max-height: 960px; object-fit: cover; }
+.szc .sabor__pe { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: start; gap: 14px 20px; padding: 24px var(--d) 40px var(--e); }
+.szc .sabor__pe .avaliacoes { grid-column: 1 / -1; }
+.szc .sabor__preco { display: grid; gap: 2px; font-weight: 500; line-height: 1.25; }
+.szc .sabor__preco b { font: 700 clamp(1.5rem, 2.3vw, 2.125rem)/1.1 var(--titulo); letter-spacing: -.02em; }
+.szc .avaliacoes { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 600; text-underline-offset: .25em; }
+.szc .avaliacoes > span { display: flex; gap: 1px; }
+.szc .avaliacoes .ic { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+
 /* Sanfonas (summary): o sinal de mais vira menos quando abre */
 .szc summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; cursor: pointer; list-style: none; }
 .szc summary::-webkit-details-marker { display: none; }
